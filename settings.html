@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt - Auto Scroll for Reels & Shorts</title>
+  <style>
+    body {
+      width: 500px;
+      padding: 30px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      background: #f0f2f5;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f0f2f5;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 10px 0;
+      color: #1877f2;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #65676b;
+    }
+    .setting-group {
+      margin-bottom: 30px;
+    }
+    .setting-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #050505;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .setting-description {
+      font-size: 13px;
+      color: #65676b;
+      margin-bottom: 15px;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="number"] {
+      flex: 1;
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #1877f2;
+    }
+    .select-input {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: white;
+      cursor: pointer;
+    }
+    .select-input:focus {
+      outline: none;
+      border-color: #1877f2;
+    }
+    .unit {
+      font-size: 14px;
+      color: #65676b;
+      min-width: 80px;
+    }
+    .shortcut-info {
+      background: #f0f2f5;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .shortcut-key {
+      display: inline-block;
+      background: white;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      color: #1877f2;
+      border: 1px solid #ddd;
+      margin: 0 3px;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px solid #f0f2f5;
+    }
+    button {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: #1877f2;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #166fe5;
+    }
+    .btn-secondary {
+      background: #e4e6eb;
+      color: #050505;
+    }
+    .btn-secondary:hover {
+      background: #d8dadf;
+    }
+    .status-message {
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 14px;
+      display: none;
+    }
+    .status-message.success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+    }
+    .status-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚙️ Cài đặt</h1>
+      <div class="subtitle">Auto Scroll for Reels & Shorts</div>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label">Thời gian chờ trước khi cuộn</label>
+      <div class="setting-description">
+        Khoảng thời gian chờ sau khi video kết thúc trước khi tự động cuộn sang video tiếp theo (áp dụng cho cả Facebook Reels và YouTube Shorts)
+      </div>
+      <div class="input-group">
+        <input type="number" id="delayInput" min="0" max="5000" step="100" value="500">
+        <span class="unit">mili giây (ms)</span>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label">Phương thức cuộn Facebook Reels</label>
+      <div class="setting-description">
+        Chọn cách thức cuộn sang video tiếp theo trên Facebook Reels
+      </div>
+      <select id="facebookScrollMethod" class="select-input">
+        <option value="keyboard">Phím mũi tên (Arrow Down) - Mặc định</option>
+        <option value="scroll">Cuộn trang (Scroll)</option>
+      </select>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label">Phương thức cuộn YouTube Shorts</label>
+      <div class="setting-description">
+        Chọn cách thức cuộn sang video tiếp theo trên YouTube Shorts
+      </div>
+      <select id="youtubeScrollMethod" class="select-input">
+        <option value="keyboard">Phím mũi tên (Arrow Down) - Mặc định</option>
+        <option value="scroll">Cuộn trang (Scroll)</option>
+        <option value="click">Click nút Next</option>
+      </select>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label">Phím tắt</label>
+      <div class="setting-description">
+        Sử dụng phím tắt để bật/tắt tự động cuộn nhanh chóng
+      </div>
+      <div class="shortcut-info">
+        <strong>Windows/Linux:</strong> 
+        <span class="shortcut-key">Ctrl</span> + 
+        <span class="shortcut-key">Shift</span> + 
+        <span class="shortcut-key">A</span>
+        <br><br>
+        <strong>Mac:</strong> 
+        <span class="shortcut-key">⌘</span> + 
+        <span class="shortcut-key">Shift</span> + 
+        <span class="shortcut-key">A</span>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="btn-secondary" id="resetBtn">Đặt lại mặc định</button>
+      <button class="btn-primary" id="saveBtn">Lưu cài đặt</button>
+    </div>
+
+    <div class="status-message" id="statusMessage"></div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>
+
