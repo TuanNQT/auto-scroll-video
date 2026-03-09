@@ -6,7 +6,7 @@ const resetBtn = document.getElementById('resetBtn');
 const statusMessage = document.getElementById('statusMessage');
 
 const DEFAULT_DELAY = 500;
-const DEFAULT_FB_METHOD = 'keyboard';
+const DEFAULT_FB_METHOD = 'click';
 const DEFAULT_YT_METHOD = 'keyboard';
 
 function loadSettings() {
@@ -35,10 +35,6 @@ function saveSettings() {
 }
 
 function resetSettings() {
-  delayInput.value = DEFAULT_DELAY;
-  facebookScrollMethod.value = DEFAULT_FB_METHOD;
-  youtubeScrollMethod.value = DEFAULT_YT_METHOD;
-
   chrome.storage.sync.set({
     scrollDelay: DEFAULT_DELAY,
     facebookScrollMethod: DEFAULT_FB_METHOD,
